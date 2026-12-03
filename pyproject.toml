@@ -95,8 +95,6 @@ filterwarnings = [
     "ignore:From version 0.3.0 onwards, PyTorch is now an optional dependency:DeprecationWarning",
     "ignore:`torch.jit.interface` is deprecated:DeprecationWarning",
     "ignore:`torch.jit.set_fusion_strategy` is deprecated:DeprecationWarning",
-    # PyTorch 2.14 emits these TorchScript notices as FutureWarning.
-    'ignore:`torch\.jit\.(interface|script|script_method|load|save)` is (deprecated|not supported in Python 3\.14\+):FutureWarning',
     "ignore:the '.*' output name is deprecated:UserWarning",
     "ignore:the '.*' quantity is deprecated:UserWarning",
     "ignore:the '.*' quantity is deprecated:DeprecationWarning",

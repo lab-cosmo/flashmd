@@ -8,35 +8,6 @@ from metatomic.torch import AtomisticModel, ModelEvaluationOptions, ModelOutput,
 from .constraints import enforce_physical_constraints
 
 
-def _in_com_frame(system: System) -> System:
-    """Build a model input with the whole-system center-of-mass velocity removed."""
-    masses = system.get_data("masses").block().values
-    momenta = system.get_data("momenta").block().values
-    v_com = momenta.sum(dim=0) / masses.sum()
-    internal_momenta = momenta - masses.unsqueeze(-1) * v_com
-
-    centered = System(system.types, system.positions, system.cell, system.pbc)
-    for options in system.known_neighbor_lists():
-        centered.add_neighbor_list(options, system.get_neighbor_list(options))
-    for name in system.known_data():
-        data = system.get_data(name)
-        if name in ("momenta", "momentum"):
-            block = data.block()
-            data = TensorMap(
-                data.keys,
-                [
-                    TensorBlock(
-                        internal_momenta,
-                        block.samples,
-                        block.components,
-                        block.properties,
-                    )
-                ],
-            )
-        centered.add_data(name, data)
-    return centered
-
-
 class FlashMDStepper:
     def __init__(
         self,
@@ -78,9 +49,8 @@ class FlashMDStepper:
 
         masses = system.get_data("masses").block().values
         model_outputs = self.model(
-            [_in_com_frame(system)], self.evaluation_options, check_consistency=False
+            [system], self.evaluation_options, check_consistency=False
         )
-        # Use the lab-frame input to restore its COM drift and total momentum.
         model_outputs = enforce_physical_constraints(
             [system], model_outputs, timestep=self.time_step
         )
