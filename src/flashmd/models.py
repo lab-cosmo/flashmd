@@ -7,10 +7,11 @@ from huggingface_hub import hf_hub_download
 from metatomic.torch import load_atomistic_model
 
 
-AVAILABLE_MLIPS = ["pet-omatpes", "pet-omatpes-v2"]
+AVAILABLE_MLIPS = ["pet-omatpes", "pet-omatpes-v2", "pet-mad-s-v1.5"]
 AVAILABLE_TIME_STEPS = {
     "pet-omatpes": [1, 2, 4, 8, 16, 32, 64, 128],
     "pet-omatpes-v2": [1, 2, 4, 8, 16, 32, 64, 128],
+    "pet-mad-s-v1.5": [2, 4, 8, 16, 32, 64, 128],
 }
 AVAILABLE_SYMPLECTIC_TIME_STEPS = {
     "pet-omatpes": [2, 16],

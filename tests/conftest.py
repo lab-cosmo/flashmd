@@ -18,3 +18,9 @@ def _cache_hf_downloads():
     flashmd.models.hf_hub_download = functools.cache(original)
     yield
     flashmd.models.hf_hub_download = original
+
+
+@pytest.fixture(scope="module", params=["pet-omatpes-v2", "pet-mad-s-v1.5"])
+def mlip(request):
+    """Pre-trained MLIPs to run the dynamics tests with."""
+    return request.param
