@@ -9,6 +9,7 @@ def test_available_mlips():
     assert len(AVAILABLE_MLIPS) > 0
     assert "pet-omatpes" in AVAILABLE_MLIPS
     assert "pet-omatpes-v2" in AVAILABLE_MLIPS
+    assert "pet-mad-s-v1.5" in AVAILABLE_MLIPS
 
 
 def test_available_time_steps():

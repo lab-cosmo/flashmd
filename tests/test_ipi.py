@@ -10,7 +10,7 @@ from flashmd import get_pretrained
 from flashmd.ipi import get_npt_stepper
 
 
-# same models as the other tests, so nothing extra is downloaded
+# same time step as the other tests, so pet-omatpes-v2 downloads nothing extra
 TIME_STEP = 64
 
 # input file for i-PI to run a simulation in the isotheral-isobaric ensemble with
@@ -51,12 +51,12 @@ INPUT = """<simulation verbosity='quiet' threading='false'>
 
 
 @pytest.fixture(scope="module")
-def models(tmp_path_factory):
+def models(mlip, tmp_path_factory):
     """The MLIP (as a file, for i-PI's metatomic driver) and the FlashMD model."""
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    mlip, flashmd_model = get_pretrained("pet-omatpes-v2", TIME_STEP)
+    energy_model, flashmd_model = get_pretrained(mlip, TIME_STEP)
     mlip_path = tmp_path_factory.mktemp("models") / "mlip.pt"
-    mlip.save(str(mlip_path))
+    energy_model.save(str(mlip_path))
     return mlip_path, flashmd_model, device
 
 
