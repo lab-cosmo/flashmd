@@ -57,10 +57,27 @@ def test_save_checkpoint(monkeypatch):
         return f"/path/to/{filename}"
 
     def mock_copyfile(src, dst):
-        assert src == "/path/to/flashmd_pet-omatpes-v2_16fs.ckpt"
+        assert src == "/path/to/omatpes/v2/flashmd_pet-omatpes-v2_16fs.ckpt"
         assert dst == "flashmd_pet-omatpes-v2_16fs.ckpt"
 
     monkeypatch.setattr("flashmd.models.hf_hub_download", mock_hf_hub_download)
     monkeypatch.setattr("flashmd.models.shutil.copyfile", mock_copyfile)
 
     save_checkpoint(mlip="pet-omatpes-v2", time_step=16)
+
+
+def test_save_checkpoint_default(monkeypatch):
+    """Test that save_checkpoint downloads the pet-mad-s-v1.5 16 fs model by default."""
+    from flashmd.models import save_checkpoint
+
+    def mock_hf_hub_download(repo_id, filename, cache_dir, revision):
+        return f"/path/to/{filename}"
+
+    def mock_copyfile(src, dst):
+        assert src == "/path/to/mad/v1.5/flashmd_pet-mad-s-v1.5_16fs.ckpt"
+        assert dst == "flashmd_pet-mad-s-v1.5_16fs.ckpt"
+
+    monkeypatch.setattr("flashmd.models.hf_hub_download", mock_hf_hub_download)
+    monkeypatch.setattr("flashmd.models.shutil.copyfile", mock_copyfile)
+
+    save_checkpoint()
