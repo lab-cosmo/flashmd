@@ -41,8 +41,13 @@ def get_pretrained(
 
     if symplectic:
         if mlip not in AVAILABLE_SYMPLECTIC_TIME_STEPS:
+            available = ", ".join(
+                f"{name} ({', '.join(map(str, steps))} fs)"
+                for name, steps in AVAILABLE_SYMPLECTIC_TIME_STEPS.items()
+            )
             raise ValueError(
-                f"No symplectic FlashMD model is available for the {mlip} MLIP."
+                f"No symplectic FlashMD model is available for the {mlip} MLIP. "
+                f"Symplectic models are available for: {available}."
             )
         if time_step not in AVAILABLE_SYMPLECTIC_TIME_STEPS[mlip]:
             raise ValueError(
