@@ -40,6 +40,18 @@ def test_get_pretrained_invalid_time_step():
         get_pretrained(mlip="pet-omatpes", time_step=999)
 
 
+def test_get_pretrained_symplectic_unavailable_mlip():
+    """Test that the error for a MLIP without symplectic models lists those available."""
+    from flashmd.models import get_pretrained
+
+    with pytest.raises(
+        ValueError,
+        match=r"pet-mad-s-v1\.5 MLIP\. Symplectic models are available for: "
+        r"pet-omatpes \(2, 16 fs\)\.",
+    ):
+        get_pretrained(symplectic=True)
+
+
 def test_save_checkpoint_invalid_time_step():
     """Test that save_checkpoint raises ValueError for invalid time step."""
     from flashmd.models import save_checkpoint
