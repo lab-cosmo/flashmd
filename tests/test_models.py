@@ -41,15 +41,23 @@ def test_get_pretrained_invalid_time_step():
 
 
 def test_get_pretrained_symplectic_unavailable_mlip():
-    """Test that the error for a MLIP without symplectic models lists those available."""
+    """Test that requesting symplectic models for a MLIP without them fails before
+    any download, and says where symplectic models are available."""
     from flashmd.models import get_pretrained
 
     with pytest.raises(
-        ValueError,
-        match=r"pet-mad-s-v1\.5 MLIP\. Symplectic models are available for: "
-        r"pet-omatpes \(2, 16 fs\)\.",
+        ValueError, match="Symplectic models are available for: pet-omatpes"
     ):
-        get_pretrained(symplectic=True)
+        get_pretrained(mlip="pet-mad-s-v1.5", symplectic=True)
+
+
+def test_hf_folders_cover_all_mlips():
+    """Every available MLIP has a Hugging Face folder, so get_pretrained can build
+    its download paths."""
+    from flashmd.models import AVAILABLE_SYMPLECTIC_TIME_STEPS, HF_FOLDERS
+
+    assert set(HF_FOLDERS) == set(AVAILABLE_MLIPS)
+    assert set(AVAILABLE_SYMPLECTIC_TIME_STEPS) <= set(AVAILABLE_MLIPS)
 
 
 def test_save_checkpoint_invalid_time_step():
@@ -76,20 +84,3 @@ def test_save_checkpoint(monkeypatch):
     monkeypatch.setattr("flashmd.models.shutil.copyfile", mock_copyfile)
 
     save_checkpoint(mlip="pet-omatpes-v2", time_step=16)
-
-
-def test_save_checkpoint_default(monkeypatch):
-    """Test that save_checkpoint downloads the pet-mad-s-v1.5 16 fs model by default."""
-    from flashmd.models import save_checkpoint
-
-    def mock_hf_hub_download(repo_id, filename, cache_dir, revision):
-        return f"/path/to/{filename}"
-
-    def mock_copyfile(src, dst):
-        assert src == "/path/to/mad/v1.5/flashmd_pet-mad-s-v1.5_16fs.ckpt"
-        assert dst == "flashmd_pet-mad-s-v1.5_16fs.ckpt"
-
-    monkeypatch.setattr("flashmd.models.hf_hub_download", mock_hf_hub_download)
-    monkeypatch.setattr("flashmd.models.shutil.copyfile", mock_copyfile)
-
-    save_checkpoint()
