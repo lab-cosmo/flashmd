@@ -16,10 +16,16 @@ AVAILABLE_TIME_STEPS = {
 AVAILABLE_SYMPLECTIC_TIME_STEPS = {
     "pet-omatpes": [2, 16],
 }
+# Folder of each MLIP family in the lab-cosmo/flashmd Hugging Face repository
+HF_FOLDERS = {
+    "pet-omatpes": "omatpes/v1",
+    "pet-omatpes-v2": "omatpes/v2",
+    "pet-mad-s-v1.5": "mad/v1.5",
+}
 
 
 def get_pretrained(
-    mlip: str = "pet-omatpes-v2", time_step: int = 16, symplectic: bool = False
+    mlip: str = "pet-mad-s-v1.5", time_step: int = 16, symplectic: bool = False
 ):
     if mlip not in AVAILABLE_MLIPS:
         raise ValueError(
@@ -46,13 +52,13 @@ def get_pretrained(
     # Get checkpoints corresponding to the selected MLIP and FlashMD models
     mlip_path = hf_hub_download(
         repo_id="lab-cosmo/flashmd",
-        filename=f"mlip_{mlip}.ckpt",
+        filename=f"{HF_FOLDERS[mlip]}/mlip_{mlip}.ckpt",
         cache_dir=None,
         revision="main",
     )
     flashmd_path = hf_hub_download(
         repo_id="lab-cosmo/flashmd",
-        filename=f"flashmd_{mlip}_{time_step}fs.ckpt",
+        filename=f"{HF_FOLDERS[mlip]}/flashmd_{mlip}_{time_step}fs.ckpt",
         cache_dir=None,
         revision="main",
     )
@@ -102,7 +108,10 @@ def get_pretrained(
 
     symplectic_path = hf_hub_download(
         repo_id="lab-cosmo/flashmd",
-        filename=f"flashmd-symplectic_{mlip}_{time_step}fs.ckpt",
+        filename=(
+            f"{HF_FOLDERS[mlip]}/symplectic/"
+            f"flashmd-symplectic_{mlip}_{time_step}fs.ckpt"
+        ),
         cache_dir=None,
         revision="main",
     )
@@ -137,7 +146,7 @@ def get_pretrained(
     return mlip_model, flashmd_model, symplectic_model
 
 
-def save_checkpoint(mlip: str = "pet-omatpes-v2", time_step: int = 16):
+def save_checkpoint(mlip: str = "pet-mad-s-v1.5", time_step: int = 16):
     if time_step not in AVAILABLE_TIME_STEPS[mlip]:
         raise ValueError(
             f"Pre-trained FlashMD models based on the {mlip} MLIP are only available "
@@ -146,7 +155,7 @@ def save_checkpoint(mlip: str = "pet-omatpes-v2", time_step: int = 16):
 
     checkpoint_path = hf_hub_download(
         repo_id="lab-cosmo/flashmd",
-        filename=f"flashmd_{mlip}_{time_step}fs.ckpt",
+        filename=f"{HF_FOLDERS[mlip]}/flashmd_{mlip}_{time_step}fs.ckpt",
         cache_dir=None,
         revision="main",
     )
