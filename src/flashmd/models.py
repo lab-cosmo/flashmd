@@ -18,9 +18,9 @@ AVAILABLE_SYMPLECTIC_TIME_STEPS = {
 }
 # Folder of each MLIP family in the lab-cosmo/flashmd Hugging Face repository
 HF_FOLDERS = {
-    "pet-omatpes": "omatpes/v1",
-    "pet-omatpes-v2": "omatpes/v2",
     "pet-mad-s-v1.5": "mad/v1.5",
+    "pet-omatpes-v2": "omatpes/v2",
+    "pet-omatpes": "omatpes/v1",
 }
 
 
