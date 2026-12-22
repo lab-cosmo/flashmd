@@ -105,6 +105,23 @@ Models
 See [here](docs/models.md) for the complete list of the models we provide. If you are
 new to FlashMD, we recommend starting with the ``pet-mad-s-v1.5`` models (the default).
 
+Symplectic models
+-----------------
+
+We also provide symplectic FlashMD models for time steps of 2 and 16 fs. They solve for
+each step iteratively, starting from the prediction of a regular FlashMD model (the
+initial guess). You can use any of the PET-OMATPES FlashMD models with the same time step
+(``pet-omatpes`` or ``pet-omatpes-v2``) as the initial guess, but we recommend
+``pet-omatpes``, which is what you get when calling `get_pretrained`:
+
+```py
+from flashmd import get_pretrained
+
+_, flashmd_model, symplectic_model = get_pretrained("pet-omatpes", 16, symplectic=True)
+flashmd_model.save("flashmd.pt")
+symplectic_model.save("flashmd-symplectic.pt")
+```
+
 Training/fine-tuning your own FlashMD models
 --------------------------------------------
 
